@@ -1,0 +1,17 @@
+@prefix : <https://example.org/onto-sepsis/early-warning#> .
+@prefix old: <https://example.org/ognst/vitalslab#> .
+@prefix ctx: <https://example.org/ognst/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/onto-sepsis/06_predictions> a owl:Ontology ; rdfs:label "风险预测"@zh ; owl:versionInfo "1.0" .
+
+:Prediction a owl:Class ; rdfs:label "预测"@zh ; rdfs:subClassOf :ClinicalEntity .
+:SepsisRiskPrediction a owl:Class ; rdfs:label "脓毒症风险预测"@zh ; rdfs:subClassOf :Prediction .
+:forEncounter a owl:ObjectProperty ; rdfs:domain :Prediction ; rdfs:range :Encounter .
+:predictsEvent a owl:ObjectProperty ; rdfs:domain :SepsisRiskPrediction ; rdfs:range :SepsisEpisode .
+:basedOnObservations a owl:ObjectProperty ; rdfs:domain :Prediction ; rdfs:range :ClinicalObservation .
+:issueTime a owl:DatatypeProperty ; rdfs:domain :Prediction .
+:leadHours a owl:DatatypeProperty ; rdfs:domain :Prediction .

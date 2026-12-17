@@ -1,0 +1,26 @@
+@prefix : <https://example.org/onto-sepsis/early-warning#> .
+@prefix old: <https://example.org/ognst/vitalslab#> .
+@prefix ctx: <https://example.org/ognst/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/onto-sepsis/03_findings> a owl:Ontology ; rdfs:label "可见发现与证据域"@zh ; owl:versionInfo "1.0" .
+
+:ClinicalFinding a owl:Class ; rdfs:label "临床发现"@zh ; rdfs:subClassOf :ClinicalEntity .
+:InfectionEvidence a owl:Class ; rdfs:label "感染证据"@zh ; rdfs:subClassOf :ClinicalFinding ; rdfs:comment "需要独立、带时间的感染证据；本版本未接地。"@zh .
+:EvidenceDomain a owl:AnnotationProperty .
+:InflammatoryFinding a owl:Class ; rdfs:label "炎症线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:InflammationPhenotype .
+:HypoperfusionFinding a owl:Class ; rdfs:label "灌注线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:PerfusionPhenotype .
+:RespiratoryDysfunctionFinding a owl:Class ; rdfs:label "呼吸功能线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:OxygenationPhenotype .
+:CoagulationDysfunctionFinding a owl:Class ; rdfs:label "凝血功能线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:CoagulationPhenotype .
+:RenalDysfunctionFinding a owl:Class ; rdfs:label "肾功能线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:RenalPhenotype .
+:HepaticDysfunctionFinding a owl:Class ; rdfs:label "肝胆功能线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:HepaticPhenotype .
+:CardiacDysfunctionFinding a owl:Class ; rdfs:label "心肌应激或损伤线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:CardiacTissuePhenotype .
+:AcidBaseFinding a owl:Class ; rdfs:label "酸碱线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true .
+:ElectrolyteMetabolicFinding a owl:Class ; rdfs:label "电解质或血糖线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:MetabolicPhenotype .
+:HematologicFinding a owl:Class ; rdfs:label "血液学线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true .
+:TissueInjuryFinding a owl:Class ; rdfs:label "非特异组织损伤线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true .
+:UrinaryFinding a owl:Class ; rdfs:label "尿液检验线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true .
+:ProteinFinding a owl:Class ; rdfs:label "蛋白水平线索"@zh ; rdfs:subClassOf :ClinicalFinding ; :EvidenceDomain true ; skos:closeMatch old:HypoalbuminemiaPhenotype .

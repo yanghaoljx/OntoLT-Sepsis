@@ -1,0 +1,19 @@
+@prefix : <https://example.org/onto-sepsis/early-warning#> .
+@prefix old: <https://example.org/ognst/vitalslab#> .
+@prefix ctx: <https://example.org/ognst/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/onto-sepsis/04_states> a owl:Ontology ; rdfs:label "状态与可执行合取"@zh ; owl:versionInfo "1.0" .
+
+:ClinicalState a owl:Class ; rdfs:label "临床状态"@zh ; rdfs:subClassOf :ClinicalEntity .
+:AcuteOrganDysfunction a owl:Class ; rdfs:label "急性器官功能障碍"@zh ; rdfs:subClassOf :ClinicalState ; :mappingStatus "requiresBaselineAndAdjudication" .
+:SepsisEvidence a owl:Class ; rdfs:label "脓毒症证据"@zh ; rdfs:subClassOf :ClinicalState ; :mappingStatus "requiresIndependentInfectionEvidence" .
+:SepsisEpisode a owl:Class ; rdfs:label "脓毒症事件"@zh ; rdfs:subClassOf :ClinicalState ; :mappingStatus "outcomeOnly" .
+:ConcurrentEvidencePattern a owl:Class ; rdfs:label "同一时间箱的多域线索"@zh ; rdfs:subClassOf :ClinicalState .
+:allOfDomain a owl:AnnotationProperty .
+:InflammationCoagulation a owl:Class ; rdfs:label "炎症与凝血共现"@zh ; rdfs:subClassOf :ConcurrentEvidencePattern ; :allOfDomain :InflammatoryFinding, :CoagulationDysfunctionFinding ; skos:closeMatch old:InflammationCoagulationSnapshot .
+:PerfusionOxygenation a owl:Class ; rdfs:label "灌注与呼吸共现"@zh ; rdfs:subClassOf :ConcurrentEvidencePattern ; :allOfDomain :HypoperfusionFinding, :RespiratoryDysfunctionFinding ; skos:closeMatch old:PerfusionOxygenationSnapshot .
+:RenalHepatic a owl:Class ; rdfs:label "肾与肝共现"@zh ; rdfs:subClassOf :ConcurrentEvidencePattern ; :allOfDomain :RenalDysfunctionFinding, :HepaticDysfunctionFinding ; skos:closeMatch old:RenalHepaticSnapshot .

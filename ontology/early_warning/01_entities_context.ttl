@@ -1,0 +1,29 @@
+@prefix : <https://example.org/onto-sepsis/early-warning#> .
+@prefix old: <https://example.org/ognst/vitalslab#> .
+@prefix ctx: <https://example.org/ognst/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/onto-sepsis/01_entities_context> a owl:Ontology ; rdfs:label "患者、就诊与临床背景"@zh ; owl:versionInfo "1.0" .
+
+:ClinicalEntity a owl:Class ; rdfs:label "临床实体"@zh .
+:Patient a owl:Class ; rdfs:label "患者"@zh ; rdfs:subClassOf :ClinicalEntity .
+:Encounter a owl:Class ; rdfs:label "就诊"@zh ; rdfs:subClassOf :ClinicalEntity .
+:ICUStay a owl:Class ; rdfs:label "ICU停留"@zh ; rdfs:subClassOf :Encounter .
+:PatientContext a owl:Class ; rdfs:label "患者背景"@zh ; rdfs:subClassOf :ClinicalEntity .
+:DemographicContext a owl:Class ; rdfs:label "人口学背景"@zh ; rdfs:subClassOf :PatientContext .
+:Age a owl:Class ; rdfs:label "入院周岁"@zh ; rdfs:subClassOf :DemographicContext .
+:AgeGroup a owl:Class ; rdfs:label "入院年龄层"@zh ; rdfs:subClassOf :DemographicContext .
+:AgeRisk a owl:Class ; rdfs:label "年龄相关风险背景"@zh ; rdfs:subClassOf :DemographicContext .
+:CareContext a owl:Class ; rdfs:label "照护环境"@zh ; rdfs:subClassOf :PatientContext .
+:Hospital a owl:Class ; rdfs:label "医院"@zh ; rdfs:subClassOf :CareContext .
+:Department a owl:Class ; rdfs:label "科室"@zh ; rdfs:subClassOf :CareContext .
+:HospitalUnit a owl:Class ; rdfs:label "病区"@zh ; rdfs:subClassOf :CareContext .
+:ICUUnit a owl:Class ; rdfs:label "重症监护病区"@zh ; rdfs:subClassOf :HospitalUnit .
+:hasEncounter a owl:ObjectProperty ; rdfs:domain :Patient ; rdfs:range :Encounter .
+:containsICUStay a owl:ObjectProperty ; rdfs:domain :Encounter ; rdfs:range :ICUStay .
+:hasContext a owl:ObjectProperty ; rdfs:domain :Encounter ; rdfs:range :PatientContext .
+:locatedIn a owl:ObjectProperty ; rdfs:domain :ICUStay ; rdfs:range :ICUUnit .
+:AgeGroup skos:relatedMatch ctx:AgeQualifiedReference .

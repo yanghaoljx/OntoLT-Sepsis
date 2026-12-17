@@ -1,0 +1,15 @@
+@prefix : <https://example.org/onto-sepsis/early-warning#> .
+@prefix old: <https://example.org/ognst/vitalslab#> .
+@prefix ctx: <https://example.org/ognst/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/onto-sepsis/05_interventions> a owl:Ontology ; rdfs:label "干预"@zh ; owl:versionInfo "1.0" .
+
+:Intervention a owl:Class ; rdfs:label "干预"@zh ; rdfs:subClassOf :ClinicalEntity .
+:FluidResuscitation a owl:Class ; rdfs:label "液体复苏"@zh ; rdfs:subClassOf :Intervention ; :mappingStatus "schemaOnly" .
+:VasopressorTherapy a owl:Class ; rdfs:label "升压药治疗"@zh ; rdfs:subClassOf :Intervention ; :mappingStatus "schemaOnly" .
+:RespiratorySupport a owl:Class ; rdfs:label "呼吸支持"@zh ; rdfs:subClassOf :Intervention ; :mappingStatus "schemaOnly" .
+:receivesIntervention a owl:ObjectProperty ; rdfs:domain :Encounter ; rdfs:range :Intervention .
